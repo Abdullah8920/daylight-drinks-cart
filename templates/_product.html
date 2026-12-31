@@ -1,0 +1,13 @@
+<article class="product-card">
+  <div class="product-image {{ product.color }}"><span class="product-spark">✳</span>
+    <div class="mini-can"><span>DAY<br>LIGHT</span><small>{{ product.name }}</small></div>
+  </div>
+  <div class="product-info">
+    <div>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.kind }}</p>
+    </div><strong>${{ product.price }}</strong>
+  </div>
+  <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><button class="add-button"
+      type="submit">Add to bag <span>＋</span></button></form>
+</article>

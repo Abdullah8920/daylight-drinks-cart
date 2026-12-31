@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Build Your Pack | Daylight{% endblock %}
+{% block content %}
+<main class="page-wrap builder-wrap">
+  <p class="eyebrow">Mix, match, make it yours</p>
+  <h1 class="page-title">Build your <em>spritz pack.</em></h1>
+  <p class="page-intro">Choose all 4 flavors to make your custom pack. $20 for the pack.</p>
+  {% if error %}<p class="builder-error">{{ error }}</p>{% endif %}
+  <form method="post" class="builder-form">
+    <div class="flavor-options">{% for flavor in flavors %}<label class="flavor-option flavor-{{ loop.index }}"><input
+          type="checkbox" name="flavors" value="{{ flavor }}"><span class="option-check">✓</span><strong>{{ flavor
+          }}</strong><small>Bright, bubbly, good</small>
+        <div class="option-can"><span>day<br>light</span></div>
+      </label>{% endfor %}</div>
+    <div class="builder-bottom"><span><strong id="flavor-count">0</strong> of 4 picked</span><button
+        class="button button-dark" id="pack-submit" type="submit" disabled>Add your pack · $20 ↗</button></div>
+  </form>
+</main>
+{% endblock %}

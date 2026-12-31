@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Daylight{% endblock %}
+{% block content %}
+<main class="page-wrap checkout-wrap">
+  <p class="eyebrow">One last little step</p>
+  <h1 class="page-title">Checkout <em>time.</em></h1>
+  {% if message %}<div class="success-box"><span>✳</span>
+    <h2>{{ message }}</h2><a class="button button-dark" href="{{ url_for('shop') }}">Back to the shop</a>
+  </div>
+  {% elif not items %}<div class="empty-cart">
+    <h2>Your bag is empty.</h2><a class="button button-dark" href="{{ url_for('shop') }}">Shop drinks ↗</a>
+  </div>
+  {% else %}<div class="checkout-layout">
+    <form class="checkout-form" method="post">
+      <h2>Where should we send it?</h2><label>Your name<input name="name" type="text" placeholder="Name"
+          required></label><label>Email address<input name="email" type="email" placeholder="you@example.com"
+          required></label><label>Delivery address<textarea name="address" placeholder="Street and city" rows="3"
+          required></textarea></label><button class="button button-dark full-button" type="submit">Place sample order ·
+        ${{ total }}</button>
+      <p class="form-note">This is a class project checkout demo.</p>
+    </form>
+    <aside class="summary">
+      <h2>In your bag</h2>{% for item in items %}<p><span>{{ item.name }} × {{ item.quantity }}</span><strong>${{
+          item.line_total }}</strong></p>{% endfor %}<div class="summary-total"><span>Total</span><strong>${{ total
+          }}</strong></div>
+    </aside>
+  </div>{% endif %}
+</main>
+{% endblock %}

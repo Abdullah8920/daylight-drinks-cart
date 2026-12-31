@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Shop Drinks | Daylight{% endblock %}
+{% block content %}
+<main class="page-wrap">
+    <p class="eyebrow">A good place to start</p>
+    <h1 class="page-title">Find your <em>happy.</em></h1>
+    <p class="page-intro">A few bright, easy sips for whatever the day has in store.</p>
+    <div class="product-grid shop-grid">{% for product in products %}{% include '_product.html' %}{% endfor %}</div>
+</main>
+{% endblock %}

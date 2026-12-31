@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your Bag | Daylight{% endblock %}
+{% block content %}
+<main class="page-wrap">
+  <p class="eyebrow">Almost time to pour</p>
+  <h1 class="page-title">Your <em>bag.</em></h1>
+  {% if items %}<div class="cart-layout">
+    <section class="cart-list">{% for item in items %}<article class="cart-row">
+        <div class="cart-thumb {{ item.color }}">🥤</div>
+        <div class="cart-name">
+          <h2>{{ item.name }}</h2>
+          <p>${{ item.price }} each</p>{% if item.chosen_flavors %}<p>Your flavors: {{ item.chosen_flavors | join(', ')
+            }}</p>{% endif %}<div class="qty-controls">
+            <form method="post"><input type="hidden" name="product_id" value="{{ item.id }}"><button name="action"
+                value="minus">−</button></form><span>{{ item.quantity }}</span>
+            <form method="post"><input type="hidden" name="product_id" value="{{ item.id }}"><button name="action"
+                value="plus">+</button></form>
+          </div>
+        </div>
+        <div class="cart-price"><strong>${{ item.line_total }}</strong>
+          <form method="post"><input type="hidden" name="product_id" value="{{ item.id }}"><button class="remove"
+              name="action" value="remove">Remove</button></form>
+        </div>
+      </article>{% endfor %}</section>
+    <aside class="summary">
+      <h2>Your order</h2>
+      <p><span>Subtotal</span><strong>${{ total }}</strong></p>
+      <p><span>Shipping</span><span>At checkout</span></p>
+      <div class="summary-total"><span>Total</span><strong>${{ total }}</strong></div><a
+        class="button button-dark full-button" href="{{ url_for('checkout') }}">Continue to checkout ↗</a><a
+        class="keep-shopping" href="{{ url_for('shop') }}">Keep shopping</a>
+    </aside>
+  </div>
+  {% else %}<div class="empty-cart">
+    <div>✳</div>
+    <h2>Your bag needs a little sunshine.</h2>
+    <p>Pick a drink and come back here when you’re ready.</p><a class="button button-dark"
+      href="{{ url_for('shop') }}">Shop drinks ↗</a>
+  </div>{% endif %}
+</main>
+{% endblock %}

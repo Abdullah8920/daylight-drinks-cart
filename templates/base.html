@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Daylight Drinks{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="announcement">A brighter kind of happy hour · Free shipping over $40</div>
+  <header class="header">
+    <a class="logo" href="{{ url_for('home') }}">daylight<span>®</span></a>
+    <nav><a href="{{ url_for('shop') }}">Shop drinks</a><a href="{{ url_for('build_pack') }}">Build a pack</a><a
+        class="cart-link" href="{{ url_for('cart') }}">Bag <span>{{ cart_count }}</span></a></nav>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="logo" href="{{ url_for('home') }}">daylight<span>®</span></a>
+        <p>Good drinks.<br>Good company.<br>Any time.</p>
+      </div>
+      <div class="footer-links"><strong>EXPLORE</strong><a href="{{ url_for('shop') }}">Shop drinks</a><a
+          href="{{ url_for('build_pack') }}">Build a pack</a><a href="{{ url_for('cart') }}">Your bag</a></div>
+      <div class="footer-note"><span>✳</span>
+        <p>A brighter kind<br>of happy hour.</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><small>© 2026 Daylight Drinks · Student project</small><a
+        href="{{ url_for('home') }}">Back to top ↑</a></div>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Daylight Drinks | A brighter kind of happy hour{% endblock %}
+{% block content %}
+<main>
+  <section class="hero" aria-label="Featured drinks">
+    <div class="hero-slides">
+      <article class="hero-slide active" aria-hidden="false">
+        <div class="hero-copy"><p class="eyebrow">Meet your new afternoon favorite</p><h1>A brighter<br><em>kind of</em><br>happy hour.</h1><p class="hero-text">Bright citrus, a little sparkle, and an easy pour for your next good moment.</p><a class="button button-dark" href="{{ url_for('shop') }}">Explore the drinks <span>↗</span></a></div>
+        <div class="hero-scene scene-citrus"><div class="hero-sun"></div><div class="hero-leaf leaf-one">✳</div><div class="hero-leaf leaf-two">✳</div><div class="hero-can"><div class="can-top"></div><span>DAY<br>LIGHT</span><small>CITRUS<br>SPRITZ</small></div><div class="hero-sticker">GOOD<br>MOOD<br>INSIDE</div><div class="hero-ground"></div></div>
+      </article>
+      <article class="hero-slide" aria-hidden="true">
+        <div class="hero-copy"><p class="eyebrow">A little fizz, a lot of joy</p><h1>Pour a little<br><em>more</em><br>color in.</h1><p class="hero-text">Juicy berry notes and gentle bubbles make an ordinary afternoon feel special.</p><a class="button button-dark" href="{{ url_for('shop') }}">Shop berry favorites <span>↗</span></a></div>
+        <div class="hero-scene scene-berry"><div class="hero-sun"></div><div class="hero-leaf leaf-one">✳</div><div class="hero-leaf leaf-two">✳</div><div class="hero-can can-berry"><div class="can-top"></div><span>DAY<br>LIGHT</span><small>BERRY<br>FIZZ</small></div><div class="hero-sticker sticker-berry">SIP<br>IN<br>COLOR</div><div class="hero-ground"></div></div>
+      </article>
+      <article class="hero-slide" aria-hidden="true">
+        <div class="hero-copy"><p class="eyebrow">Made for your moment</p><h1>Find your<br><em>own</em><br>good rhythm.</h1><p class="hero-text">Fresh garden flavors, easy company, and a drink that fits the moment.</p><a class="button button-dark" href="{{ url_for('build_pack') }}">Make a mix pack <span>↗</span></a></div>
+        <div class="hero-scene scene-garden"><div class="hero-sun"></div><div class="hero-leaf leaf-one">✳</div><div class="hero-leaf leaf-two">✳</div><div class="hero-can can-garden"><div class="can-top"></div><span>DAY<br>LIGHT</span><small>GARDEN<br>TONIC</small></div><div class="hero-sticker sticker-garden">GROW<br>YOUR<br>GOOD</div><div class="hero-ground"></div></div>
+      </article>
+    </div>
+    <div class="hero-bottom"><div class="hero-note">A little less ordinary <span>✳</span></div><div class="hero-controls" aria-label="Choose a featured slide"><button class="hero-dot active" type="button" aria-label="Show slide 1" aria-current="true"></button><button class="hero-dot" type="button" aria-label="Show slide 2" aria-current="false"></button><button class="hero-dot" type="button" aria-label="Show slide 3" aria-current="false"></button></div><span class="slide-count">01 <span>/ 03</span></span></div>
+  </section>
+
+  <section class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-group">✦ &nbsp; 0% ALCOHOL &nbsp; ◆ &nbsp; NO ARTIFICIAL FLAVORS &nbsp; ◆ &nbsp; NO CAFFEINE
+        &nbsp; ◆ &nbsp; NO ADDED SUGAR &nbsp; ◆ &nbsp; VEGAN &nbsp; ◆ &nbsp;</div>
+      <div class="ticker-group" aria-hidden="true">✦ &nbsp; 0% ALCOHOL &nbsp; ◆ &nbsp; NO ARTIFICIAL FLAVORS &nbsp; ◆
+        &nbsp; NO CAFFEINE &nbsp; ◆ &nbsp; NO ADDED SUGAR &nbsp; ◆ &nbsp; VEGAN &nbsp; ◆ &nbsp;</div>
+    </div>
+  </section>
+
+  <section class="build-feature">
+    <div class="flavor-stack">
+      <div class="flavor-strip blood"><strong>BLOOD ORANGE</strong><span class="flavor-dots">● &nbsp; ● &nbsp; ● &nbsp;
+          ●</span>
+        <div class="stack-can"><span>daylight</span></div>
+      </div>
+      <div class="flavor-strip lime"><strong>LIME &amp; SALT</strong>
+        <div class="stack-can"><span>daylight</span></div>
+      </div>
+      <div class="flavor-strip ginger"><strong>GHIA GINGER</strong>
+        <div class="stack-can"><span>daylight</span></div>
+      </div>
+      <div class="flavor-strip sumac"><strong>SUMAC &amp; CHILI</strong>
+        <div class="stack-can"><span>daylight</span></div>
+      </div>
+    </div>
+    <div class="build-copy"><span class="ribbon">MIX AND MATCH · SAVE UP TO 20% ✦</span>
+      <p class="eyebrow">A pack made your way</p>
+      <h2>Build your own<br><em>spritz pack.</em></h2>
+      <p>Pick your favorite flavors and make a little mix for the fridge.</p><a class="button button-dark"
+        href="{{ url_for('build_pack') }}">Build yours <span>↗</span></a>
+    </div>
+  </section>
+
+  <section class="shop-section" id="shop-now">
+    <div class="section-top">
+      <div>
+        <p class="eyebrow">Good things in a can</p>
+        <h2>Pick your <em>happy.</em></h2>
+      </div><a class="text-link" href="{{ url_for('shop') }}">Shop all drinks ↗</a>
+    </div>
+    <div class="product-grid">{% for product in products %}{% include '_product.html' %}{% endfor %}</div>
+  </section>
+
+  <section class="about-band" id="about">
+    <div class="about-symbol">✳</div>
+    <div>
+      <p class="eyebrow">The daylight feeling</p>
+      <h2>Good taste.<br>Easy company.</h2>
+      <p>Bring a little brightness to the table. Pour over ice, add a slice, and enjoy the moment.</p>
+    </div><a class="button button-light" href="{{ url_for('shop') }}">See what’s good ↗</a>
+  </section>
+</main>
+{% endblock %}
